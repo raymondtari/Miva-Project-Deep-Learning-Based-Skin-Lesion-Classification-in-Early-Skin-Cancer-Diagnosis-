@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Cancer Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1>Skin Cancer Classifier</h1>
+                <p>Upload a skin lesion image to test the image-classification application.</p>
+
+                <form action="{{ url_for('predict') }}" method="POST" enctype="multipart/form-data">
+                    <label for="image-input">Choose an image</label>
+                    <input type="file" name="image" id="image-input" accept="image/*" required>
+                    <button type="submit">Predict</button>
+                </form>
+
+                {% if prediction %}
+                <div id="result" role="status" aria-live="polite">
+                    <h2>Prediction result</h2>
+                    <p>Predicted class: <strong>{{ prediction['class'] }}</strong></p>
+                    {% if prediction.get('percentage') is not none %}
+                    <p>Model output: {{ prediction['percentage'] }}%</p>
+                    {% elif prediction.get('probability') is not none %}
+                    <p>Model output: {{ prediction['probability'] }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section id="about" class="container">
+            <h2>About This Project</h2>
+            <p>This is an educational demonstration of an image-classification workflow. It accepts an image and displays the output produced by the trained model.</p>
+        </section>
+
+        <section id="how-it-works" class="container">
+            <h2>How It Works</h2>
+            <ol>
+                <li>Select an image from your device.</li>
+                <li>Submit the image using the Predict button.</li>
+                <li>The application preprocesses the image and sends it to the model.</li>
+                <li>The model output is displayed on this page.</li>
+            </ol>
+        </section>
+
+        <section id="contact" class="container">
+            <h2>Project Information</h2>
+            <p>Miva Open University – MIT.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Skin Cancer Classifier – Educational Demonstration</p>
+        </div>
+    </footer>
+</body>
+</html>
